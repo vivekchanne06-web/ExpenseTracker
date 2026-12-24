@@ -10,7 +10,8 @@ const adapter = new PrismaMariaDb({
   user: url.username,
   password: decodeURIComponent(url.password),
   database: url.pathname.slice(1),
-  allowPublicKeyRetrieval: true, // local MySQL only
+  allowPublicKeyRetrieval: true,
+  ssl: url.hostname !== "localhost", // local MySQL only
 });
 console.log("database connected successfully");
 
