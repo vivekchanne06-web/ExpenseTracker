@@ -5,4 +5,4 @@
 
 */
 -- AlterTable
-ALTER TABLE `expense` MODIFY `amount` DECIMAL(10, 2) NOT NULL;
+ALTER TABLE `Expense` MODIFY `amount` DECIMAL(10, 2) NOT NULL;

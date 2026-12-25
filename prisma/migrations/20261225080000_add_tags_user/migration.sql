@@ -1,0 +1,27 @@
+ALTER TABLE `Expense` ADD COLUMN `userId` INTEGER NULL;
+
+CREATE TABLE `Tag` (
+    `id` INTEGER NOT NULL AUTO_INCREMENT,
+    `name` VARCHAR(191) NOT NULL,
+    UNIQUE INDEX `Tag_name_key`(`name`),
+    PRIMARY KEY (`id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+CREATE TABLE `User` (
+    `id` INTEGER NOT NULL AUTO_INCREMENT,
+    `email` VARCHAR(191) NOT NULL,
+    `password` VARCHAR(191) NOT NULL,
+    UNIQUE INDEX `User_email_key`(`email`),
+    PRIMARY KEY (`id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+CREATE TABLE `_ExpenseToTag` (
+    `A` INTEGER NOT NULL,
+    `B` INTEGER NOT NULL,
+    UNIQUE INDEX `_ExpenseToTag_AB_unique`(`A`, `B`),
+    INDEX `_ExpenseToTag_B_index`(`B`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+ALTER TABLE `Expense` ADD CONSTRAINT `Expense_userId_fkey` FOREIGN KEY (`userId`) REFERENCES `User`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+ALTER TABLE `_ExpenseToTag` ADD CONSTRAINT `_ExpenseToTag_A_fkey` FOREIGN KEY (`A`) REFERENCES `Expense`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE `_ExpenseToTag` ADD CONSTRAINT `_ExpenseToTag_B_fkey` FOREIGN KEY (`B`) REFERENCES `Tag`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;

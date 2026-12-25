@@ -1,5 +1,5 @@
 -- AlterTable
-ALTER TABLE `expense` ADD COLUMN `categoryId` INTEGER NULL;
+ALTER TABLE `Expense` ADD COLUMN `categoryId` INTEGER NULL;
 
 -- CreateTable
 CREATE TABLE `Category` (
